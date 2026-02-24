@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rathnavel Karthi – Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Fira+Code:wght@500&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        html {
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        :root {
+            --accent: #2563eb;
+            --accent-light: #dbeafe;
+            --dark: #111827;
+            --body: #374151;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --bg: #ffffff;
+            --card: #f8fafc;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--dark);
+            background: #d4d4d8;
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            max-height: 297mm;
+            overflow: hidden;
+            margin: 20px auto;
+            background: var(--bg);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, .15);
+        }
+
+        @media print {
+            body {
+                background: #fff;
+            }
+
+            .page {
+                margin: 0;
+                box-shadow: none;
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════
+     HEADER (full width)
+     ═══════════════════════════════════════════════════ */
+        .header {
+            padding: 24px 28px 18px;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 30px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+            color: var(--dark);
+        }
+
+        .header .subtitle {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-top: 4px;
+            letter-spacing: 0.3px;
+        }
+
+        /* profile circle */
+        .profile-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            border: 3px solid var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 24px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .contact-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 18px;
+            margin-top: 10px;
+            font-size: 10px;
+            color: var(--body);
+        }
+
+        .contact-bar .ci {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .contact-bar .ci-icon {
+            font-size: 11px;
+            color: var(--accent);
+        }
+
+        .contact-bar a {
+            color: var(--body);
+            text-decoration: none;
+        }
+
+        /* ═══════════════════════════════════════════════════
+     BODY (two columns)
+     ═══════════════════════════════════════════════════ */
+        .body {
+            display: grid;
+            grid-template-columns: 1fr 200px;
+            gap: 0;
+            padding: 0;
+        }
+
+        /* ── LEFT COLUMN ─────────────────────────────────── */
+        .col-left {
+            padding: 16px 20px 16px 28px;
+            border-right: 1px solid var(--border);
+        }
+
+        .sec-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--dark);
+            padding-bottom: 4px;
+            border-bottom: 2px solid var(--accent);
+            margin-bottom: 7px;
+            display: inline-block;
+        }
+
+        /* summary */
+        .summary {
+            font-size: 10px;
+            color: var(--body);
+            line-height: 1.55;
+            margin-bottom: 12px;
+        }
+
+        /* experience */
+        .exp-item {
+            margin-bottom: 10px;
+        }
+
+        .exp-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .exp-role {
+            font-family: 'Outfit', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .exp-company {
+            font-size: 10.5px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 1px;
+        }
+
+        .exp-company a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .exp-meta {
+            display: flex;
+            gap: 12px;
+            font-size: 9px;
+            color: var(--muted);
+            margin-bottom: 3px;
+        }
+
+        .exp-meta span {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .bullets {
+            list-style: none;
+            padding: 0;
+        }
+
+        .bullets li {
+            font-size: 10px;
+            color: var(--body);
+            padding-left: 12px;
+            position: relative;
+            line-height: 1.5;
+            margin-bottom: 1.5px;
+        }
+
+        .bullets li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 6px;
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        /* ── RIGHT COLUMN ────────────────────────────────── */
+        .col-right {
+            padding: 16px 20px 16px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .side-sec-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--dark);
+            padding-bottom: 3px;
+            border-bottom: 2px solid var(--accent);
+            margin-bottom: 6px;
+        }
+
+        /* key achievement */
+        .achievement {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 8px 10px;
+        }
+
+        .ach-title {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 3px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .ach-text {
+            font-size: 9px;
+            color: var(--body);
+            line-height: 1.45;
+        }
+
+        /* languages with dots */
+        .lang-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .lang-name {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .lang-sub {
+            font-size: 8px;
+            color: var(--muted);
+        }
+
+        .dots {
+            display: flex;
+            gap: 3px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--border);
+        }
+
+        .dot.filled {
+            background: var(--accent);
+        }
+
+        /* skills */
+        .skill-group {
+            margin-bottom: 6px;
+        }
+
+        .skill-group-name {
+            font-size: 8.5px;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 3px;
+        }
+
+        .pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3px;
+        }
+
+        .pill {
+            font-size: 8.5px;
+            font-weight: 500;
+            color: var(--accent);
+            background: var(--accent-light);
+            padding: 2.5px 7px;
+            border-radius: 10px;
+            white-space: nowrap;
+        }
+
+        /* education */
+        .edu-deg {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .edu-school {
+            font-size: 9px;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .edu-meta {
+            font-size: 8.5px;
+            color: var(--muted);
+            margin-top: 1px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+
+        <!-- ═══════════ HEADER ═══════════ -->
+        <header class="header">
+            <div class="header-top">
+                <div>
+                    <h1>RATHNAVEL KARTHI</h1>
+                    <div class="subtitle">AI Automation Engineer · Full-Stack Developer · AI Creative Technologist</div>
+                </div>
+                <div class="profile-circle">RK</div>
+            </div>
+            <div class="contact-bar">
+                <div class="ci"><span class="ci-icon">📞</span> +91 7871241179</div>
+                <div class="ci"><span class="ci-icon">✉️</span> <a
+                        href="mailto:rathnavelkarthi1@gmail.com">rathnavelkarthi1@gmail.com</a></div>
+                <div class="ci"><span class="ci-icon">🌐</span> <a
+                        href="https://monkeymindmedia.com">monkeymindmedia.com</a></div>
+                <div class="ci"><span class="ci-icon">📍</span> Chennai, India</div>
+            </div>
+        </header>
+
+        <!-- ═══════════ BODY ═══════════ -->
+        <div class="body">
+
+            <!-- ── LEFT COLUMN ─────────────────────────── -->
+            <div class="col-left">
+
+                <!-- Summary -->
+                <div class="sec-title">Summary</div>
+                <p class="summary">
+                    AI Automation Engineer and Full-Stack Developer with 4+ years of experience building SaaS platforms,
+                    AI-powered automation systems, and cloud-native applications. I integrate LLM APIs, design
+                    relational database architectures, and deploy production systems on modern JS/TS stacks. My
+                    experience with AI tools and automation allows me to craft scalable applications, while my work with
+                    After Effects and AI video pipelines bridges engineering and creative production.
+                </p>
+
+                <!-- Experience -->
+                <div class="sec-title">Experience</div>
+
+                <div class="exp-item">
+                    <div class="exp-role">Founder & AI Systems Architect</div>
+                    <div class="exp-company"><a href="https://monkeymindmedia.com">Monkey Mind Media</a></div>
+                    <div class="exp-meta">
+                        <span>📅 08/2022 – Present</span>
+                        <span>📍 Chennai</span>
+                    </div>
+                    <ul class="bullets">
+                        <li>Architected AI-powered automation systems for businesses, reducing operational workload by
+                            up to 60%.</li>
+                        <li>Built WhatsApp AI assistants with persistent database memory and integrated Google APIs
+                            (Calendar, Gmail, Sheets).</li>
+                        <li>Deployed containerized applications on Google Cloud using Docker; built CRM dashboards with
+                            Next.js + Supabase.</li>
+                        <li>Designed AI-driven video ad generation workflows and executed full creative production
+                            pipelines (AI + After Effects).</li>
+                        <li>Delivered automation-led growth systems and marketing automation for multiple companies
+                            (confidential clients).</li>
+                    </ul>
+                </div>
+
+                <div class="exp-item">
+                    <div class="exp-role">Founder</div>
+                    <div class="exp-company"><a href="https://superbots.in">SuperBots</a></div>
+                    <div class="exp-meta">
+                        <span>📅 01/2023 – Present</span>
+                        <span>📍 Chennai</span>
+                    </div>
+                    <p style="font-size:9px;color:var(--muted);margin-bottom:2px;">AI WhatsApp Automation Platform
+                        focused on providing automation solutions</p>
+                    <ul class="bullets">
+                        <li>Built a multi-user AI automation assistant platform with PostgreSQL memory architecture.
+                        </li>
+                        <li>Implemented onboarding flows, subscription logic, and end-to-end automation workflows.</li>
+                        <li>Structured a scalable backend supporting multi-client isolation and concurrent usage.</li>
+                    </ul>
+                </div>
+
+                <div class="exp-item">
+                    <div class="exp-role">Founder</div>
+                    <div class="exp-company"><a href="https://newworldorder.in">Election Intelligence OS</a></div>
+                    <div class="exp-meta">
+                        <span>📅 01/2023 – Present</span>
+                        <span>📍 Chennai</span>
+                    </div>
+                    <p style="font-size:9px;color:var(--muted);margin-bottom:2px;">SaaS platform aimed at enhancing
+                        political campaign operations</p>
+                    <ul class="bullets">
+                        <li>Architected a political campaign operations SaaS with 30+ relational database tables and
+                            row-level security.</li>
+                        <li>Built survey, booth-level tracking, grievance, and voter management systems with real-time
+                            analytics dashboards.</li>
+                    </ul>
+                </div>
+
+                <div class="exp-item">
+                    <div class="exp-role">Product Developer</div>
+                    <div class="exp-company"><a href="https://imagepix.pro">Imagepix.pro</a></div>
+                    <div class="exp-meta">
+                        <span>📅 01/2024 – Present</span>
+                        <span>📍 Chennai</span>
+                    </div>
+                    <p style="font-size:9px;color:var(--muted);margin-bottom:2px;">Creative platform leveraging AI for
+                        content generation</p>
+                    <ul class="bullets">
+                        <li>Built an AI-powered multi-tool creative platform with subscription and credit-based billing
+                            logic.</li>
+                        <li>Integrated AI image and content generation APIs; structured scalable UI with React +
+                            Tailwind.</li>
+                    </ul>
+                </div>
+
+                <!-- Education -->
+                <div style="margin-top:10px;">
+                    <div class="sec-title">Education</div>
+                    <div class="edu-deg">Bachelor of Engineering</div>
+                    <div class="edu-school">Vels University</div>
+                    <div class="edu-meta">📅 08/2016 – 05/2020 · 📍 Chennai &nbsp;|&nbsp; HSC 88% · SSLC 80%</div>
+                </div>
+
+            </div>
+
+            <!-- ── RIGHT COLUMN ────────────────────────── -->
+            <div class="col-right">
+
+                <!-- Key Achievement -->
+                <div>
+                    <div class="side-sec-title">Key Achievements</div>
+                    <div class="achievement" style="margin-bottom:6px;">
+                        <div class="ach-title">⚡ AI-Powered Automation</div>
+                        <div class="ach-text">Architected AI automation systems that reduced operational workloads for
+                            clients by up to 60%, using persistent memory and multi-tool orchestration.</div>
+                    </div>
+                    <div class="achievement">
+                        <div class="ach-title">🏗️ Complex SaaS Architecture</div>
+                        <div class="ach-text">Designed 30+ relational database tables with RLS for a multi-tenant
+                            political campaign platform used in real elections.</div>
+                    </div>
+                </div>
+
+                <!-- Languages -->
+                <div>
+                    <div class="side-sec-title">Languages</div>
+                    <div class="lang-item">
+                        <div>
+                            <div class="lang-name">Tamil</div>
+                            <div class="lang-sub">Native</div>
+                        </div>
+                        <div class="dots">
+                            <div class="dot filled"></div>
+                            <div class="dot filled"></div>
+                            <div class="dot filled"></div>
+                            <div class="dot filled"></div>
+                            <div class="dot filled"></div>
+                        </div>
+                    </div>
+                    <div class="lang-item">
+                        <div>
+                            <div class="lang-name">English</div>
+                            <div class="lang-sub">Professional</div>
+                        </div>
+                        <div class="dots">
+                            <div class="dot filled"></div>
+                            <div class="dot filled"></div>
+                            <div class="dot filled"></div>
+                            <div class="dot filled"></div>
+                            <div class="dot"></div>
+                        </div>
+                    </div>
+                    <div class="lang-item">
+                        <div>
+                            <div class="lang-name">German</div>
+                            <div class="lang-sub">Beginner</div>
+                        </div>
+                        <div class="dots">
+                            <div class="dot filled"></div>
+                            <div class="dot filled"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div>
+                    <div class="side-sec-title">Skills</div>
+
+                    <div class="skill-group">
+                        <div class="pills">
+                            <span class="pill">JavaScript</span>
+                            <span class="pill">TypeScript</span>
+                            <span class="pill">Python</span>
+                            <span class="pill">Node.js</span>
+                            <span class="pill">React</span>
+                            <span class="pill">Next.js</span>
+                            <span class="pill">REST</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group">
+                        <div class="pills">
+                            <span class="pill">n8n</span>
+                            <span class="pill">WhatsApp</span>
+                            <span class="pill">OpenAI</span>
+                            <span class="pill">Gemini</span>
+                            <span class="pill">Supabase</span>
+                            <span class="pill">PostgreSQL</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group">
+                        <div class="pills">
+                            <span class="pill">GCP</span>
+                            <span class="pill">Docker</span>
+                            <span class="pill">K8s</span>
+                            <span class="pill">AWS</span>
+                            <span class="pill">EC2</span>
+                            <span class="pill">DNS</span>
+                            <span class="pill">Linux</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group">
+                        <div class="pills">
+                            <span class="pill">After Effects</span>
+                            <span class="pill">Photoshop</span>
+                            <span class="pill">CRM</span>
+                            <span class="pill">Tailwind</span>
+                            <span class="pill">Prisma</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group">
+                        <div class="pills">
+                            <span class="pill">Google API</span>
+                            <span class="pill">Gmail</span>
+                            <span class="pill">Sheets</span>
+                            <span class="pill">RDBMS</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Portfolios -->
+                <div>
+                    <div class="side-sec-title">Portfolio</div>
+                    <div style="font-size:9.5px;line-height:1.8;">
+                        <div>🔗 <a href="https://monkeymindmedia.com"
+                                style="color:var(--accent);text-decoration:none;font-weight:600;">monkeymindmedia.com</a>
+                        </div>
+                        <div>🔗 <a href="https://superbots.in"
+                                style="color:var(--accent);text-decoration:none;font-weight:600;">superbots.in</a></div>
+                        <div>🔗 <a href="https://newworldorder.in"
+                                style="color:var(--accent);text-decoration:none;font-weight:600;">newworldorder.in</a>
+                        </div>
+                        <div>🔗 <a href="https://imagepix.pro"
+                                style="color:var(--accent);text-decoration:none;font-weight:600;">imagepix.pro</a></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>
